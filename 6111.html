@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Seleção: Tomando Decisões no Algoritmo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f0f4f8;min-height:100vh;padding:20px}
+.header{background:#6B21A8;border-radius:12px;padding:20px 24px;margin-bottom:20px;color:#fff}
+.header-tag{font-size:12px;color:#D8B4FE;font-weight:700;letter-spacing:.08em;margin-bottom:6px}
+.header-title{font-size:22px;font-weight:700;margin-bottom:4px}
+.header-sub{font-size:13px;color:#D8B4FE}
+.score-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.score-card{background:#fff;border-radius:10px;padding:12px;text-align:center;border:1px solid #e2e8f0}
+.score-val{font-size:26px;font-weight:700;color:#6B21A8}
+.score-lbl{font-size:11px;color:#64748b;margin-top:2px}
+.progress-wrap{background:#e2e8f0;border-radius:2px;height:4px;margin-bottom:20px}
+.progress-fill{height:4px;background:#6B21A8;border-radius:2px;transition:width .4s}
+.card-aula{background:#fff;border-radius:12px;padding:20px 24px;margin-bottom:16px;border:1px solid #e2e8f0}
+.ativ-num{font-size:11px;font-weight:700;color:#64748b;letter-spacing:.06em;margin-bottom:6px}
+.ativ-enun{font-size:14px;color:#1a1a1a;line-height:1.6;margin-bottom:14px}
+.feedback{padding:8px 12px;border-radius:8px;font-size:13px;margin-top:10px;display:none}
+.ok{background:#DCFCE7;color:#0E5E45}
+.err{background:#FCEBEB;color:#A32D2D}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1a1a1a;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s;margin-right:8px}
+.btn:hover{background:#f1f5f9}
+.btn-reset{font-size:12px;color:#64748b;background:none;border:none;cursor:pointer;margin-top:8px;text-decoration:underline;display:block}
+label{font-size:12px;color:#555;display:block;margin-bottom:4px;margin-top:10px}
+input[type=text],select,textarea{width:100%;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1a1a1a}
+textarea{resize:vertical;min-height:80px}
+input:focus,select:focus,textarea:focus{outline:2px solid #6B21A8;border-color:#6B21A8}
+.sel-ok{border-color:#16A34A!important;background:#f0fdf4!important}
+.sel-err{border-color:#A32D2D!important;background:#fff5f5!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.info-box{border-radius:10px;padding:12px 14px;margin-bottom:16px}
+.conceito-tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:6px;background:#6B21A8;color:#fff}
+.conceito-nome{font-size:13px;font-weight:700;color:#1a1a1a;margin-bottom:3px}
+.conceito-desc{font-size:12px;color:#444;line-height:1.5}
+.caixa-codigo{background:#1e1e2e;border-radius:10px;padding:14px;font-family:monospace;font-size:13px;color:#cdd6f4;line-height:1.8;margin-bottom:14px;white-space:pre}
+.caixa-codigo .kw{color:#cba6f7}
+.caixa-codigo .fn{color:#89dceb}
+.caixa-codigo .str{color:#a6e3a1}
+.caixa-codigo .num{color:#fab387}
+.caixa-codigo .comentario{color:#6c7086}
+.opcao-card{border:2px solid #e2e8f0;border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color .2s,background .2s;margin-bottom:8px}
+.opcao-card:hover{border-color:#6B21A8;background:#f8f9ff}
+.opcao-card.selected{border-color:#6B21A8;background:#f0f4ff}
+.opcao-card.correto{border-color:#16A34A;background:#f0fdf4}
+.opcao-card.errado{border-color:#A32D2D;background:#fff5f5}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-title">Seleção: Tomando Decisões no Algoritmo</div>
+  <div class="header-sub">6º Ano — Computação — 1º Trimestre 2026 — Se/então/senão</div>
+</div>
+<div class="score-row">
+  <div class="score-card"><div class="score-val" id="acertos">0</div><div class="score-lbl">acertos</div></div>
+  <div class="score-card"><div class="score-val" id="tentativas">0</div><div class="score-lbl">tentativas</div></div>
+  <div class="score-card"><div class="score-val" id="pct">0%</div><div class="score-lbl">aproveitamento</div></div>
+</div>
+<div class="progress-wrap"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+
+<div class="grid2" style="margin-bottom:20px">
+  <div class="card-aula" style="margin-bottom:0">
+    <span class="conceito-tag">Se / Então</span>
+    <div class="caixa-codigo"><span class="kw">se</span> idade >= <span class="num">18</span> <span class="kw">então</span>:
+  <span class="fn">exibir</span>(<span class="str">"Pode votar!"</span>)
+<span class="comentario">// Senão: não faz nada</span></div>
+  </div>
+  <div class="card-aula" style="margin-bottom:0">
+    <span class="conceito-tag">Se / Então / Senão</span>
+    <div class="caixa-codigo"><span class="kw">se</span> nota >= <span class="num">6</span> <span class="kw">então</span>:
+  <span class="fn">exibir</span>(<span class="str">"Aprovado"</span>)
+<span class="kw">senão</span>:
+  <span class="fn">exibir</span>(<span class="str">"Reprovado"</span>)</div>
+  </div>
+</div>
+<div class="card-aula">
+  <div class="ativ-num">ATIVIDADE 1 — Complete o algoritmo</div>
+  <div class="ativ-enun">Para cada programa, escolha o que vai nos espaços em branco.</div>
+  <div style="margin-bottom:16px">
+    <div style="font-size:13px;font-weight:700;color:#374151;margin-bottom:8px">Programa A: Verificador de par ou ímpar</div>
+    <div class="caixa-codigo"><span class="kw">se</span> (numero % <span class="num">2</span>) = <span class="num">0</span> <span class="kw">então</span>:
+  exibir( <span id="esp1" style="background:#3a3a5c;padding:2px 6px;border-radius:4px">???</span> )
+<span class="kw">senão</span>:
+  exibir( <span id="esp2" style="background:#3a3a5c;padding:2px 6px;border-radius:4px">???</span> )</div>
+    <label>O que vai no lugar de ??? na linha 2 (quando é par)?</label>
+    <select id="pa1"><option value="">—</option><option value="ok">"É par!"</option><option>"É ímpar!"</option><option>numero + 2</option></select>
+    <label>O que vai no lugar de ??? na linha 4 (quando é ímpar)?</label>
+    <select id="pa2"><option value="">—</option><option>"É par!"</option><option value="ok">"É ímpar!"</option><option>numero - 1</option></select>
+  </div>
+  <div>
+    <div style="font-size:13px;font-weight:700;color:#374151;margin-bottom:8px">Programa B: Verificador de temperatura</div>
+    <div class="caixa-codigo"><span class="kw">se</span> temp >= <span class="num">37.5</span> <span class="kw">então</span>:
+  exibir(<span id="esp3" style="background:#3a3a5c;padding:2px 6px;border-radius:4px">???</span>)
+<span class="kw">senão</span>:
+  exibir(<span id="esp4" style="background:#3a3a5c;padding:2px 6px;border-radius:4px">???</span>)</div>
+    <label>Linha 2 (febre):</label>
+    <select id="pb1"><option value="">—</option><option value="ok">"Atenção: febre detectada!"</option><option>"Temperatura normal"</option><option>temp + 1</option></select>
+    <label>Linha 4 (normal):</label>
+    <select id="pb2"><option value="">—</option><option>"Atenção: febre detectada!"</option><option value="ok">"Temperatura normal"</option><option>37.5</option></select>
+  </div>
+  <button class="btn" style="margin-top:14px" onclick="checkA6_1()">Verificar</button>
+  <div class="feedback" id="fb6_1"></div>
+</div>
+<div class="card-aula">
+  <div class="ativ-num">ATIVIDADE 2 — Simulador de decisão</div>
+  <div class="ativ-enun">Digite um número e veja o programa decidir se é positivo, negativo ou zero.</div>
+  <div style="display:flex;gap:10px;align-items:flex-end;margin-bottom:14px">
+    <div style="flex:1"><label>Digite um número:</label><input type="number" id="num6" placeholder="Ex.: -5" style="width:100%;font-size:16px;padding:8px 12px;border-radius:8px;border:1px solid #cbd5e1"></div>
+    <button class="btn" style="height:40px" onclick="simA6()">Executar</button>
+  </div>
+  <div class="caixa-codigo" id="sim6out" style="min-height:80px;white-space:pre-line"></div>
+  <div class="feedback" id="fb6_2"></div>
+</div>
+<div class="card-aula">
+  <div class="ativ-num">ATIVIDADE 3 — Escreva sua própria seleção</div>
+  <div class="ativ-enun">Crie um algoritmo com pelo menos um SE/ENTÃO/SENÃO para um problema que você escolher.</div>
+  <div class="grid2">
+    <div>
+      <label>Problema que você quer resolver:</label><input type="text" id="a6p-prob" placeholder="Ex.: Verificar se pode entrar no brinquedo">
+      <label>Variável de entrada:</label><input type="text" id="a6p-var" placeholder="Ex.: altura em cm">
+      <label>Condição testada (SE ...):</label><input type="text" id="a6p-cond" placeholder="Ex.: altura >= 120">
+    </div>
+    <div>
+      <label>O que acontece se VERDADEIRO:</label><input type="text" id="a6p-sim" placeholder="Ex.: Exibir: pode entrar!">
+      <label>O que acontece se FALSO:</label><input type="text" id="a6p-nao" placeholder="Ex.: Exibir: altura insuficiente">
+      <button class="btn" style="width:100%;justify-content:center;margin-top:28px" onclick="checkA6_3()">Registrar algoritmo</button>
+    </div>
+  </div>
+  <div class="feedback" id="fb6_3"></div>
+</div>
+<script>
+function checkA6_1(){
+  var ids=['pa1','pa2','pb1','pb2'];var c=0;
+  ids.forEach(function(id){var el=document.getElementById(id);var ok=el.value==='ok';if(ok)c++;if(el.value!=='')el.className=ok?'sel-ok':'sel-err';});
+  updScore(c,4);fb('fb6_1',c===4,c+' de 4 corretos.'+(c<4?' Revise os vermelhos.':' Perfeito! Você preencheu as condicionais corretamente!'));
+}
+function simA6(){
+  var n=parseFloat(document.getElementById('num6').value);
+  if(isNaN(n)){fb('fb6_2',false,'Digite um número válido!');return;}
+  var out=document.getElementById('sim6out');
+  var res;
+  out.innerHTML='<span style="color:#cba6f7">se</span> '+n+' > 0 <span style="color:#cba6f7">então</span>:
+';
+  if(n>0){res='Positivo';out.innerHTML+='  <span style="color:#a6e3a1">exibir("O número é POSITIVO")</span> ✓
+<span style="color:#6c7086">senão: (ignorado)</span>';}
+  else{out.innerHTML+='  <span style="color:#6c7086">exibir(...) — ignorado</span>
+<span style="color:#cba6f7">senão</span>:
+';}
+  if(n===0){out.innerHTML+='  <span style="color:#cba6f7">se</span> '+n+' = 0 <span style="color:#cba6f7">então</span>:
+    <span style="color:#a6e3a1">exibir("O número é ZERO")</span> ✓';res='Zero';}
+  else if(n<0){out.innerHTML+='  <span style="color:#a6e3a1">exibir("O número é NEGATIVO")</span> ✓';res='Negativo';}
+  updScore(1,1);fb('fb6_2',true,'O programa decidiu: "'+n+'" é '+res+'. A condição avaliada foi '+(n>0?'verdadeira (número > 0)':n===0?'zero detectado':'falsa (número não é positivo nem zero)')+' .');
+}
+function checkA6_3(){
+  var p=document.getElementById('a6p-prob').value.trim(),v=document.getElementById('a6p-var').value.trim(),c=document.getElementById('a6p-cond').value.trim(),s=document.getElementById('a6p-sim').value.trim(),n=document.getElementById('a6p-nao').value.trim();
+  if(!p||!v||!c||!s||!n){fb('fb6_3',false,'Preencha todos os campos!');return;}
+  updScore(1,1);fb('fb6_3',true,'Algoritmo registrado! SE ('+c+') ENTÃO ('+s+') SENÃO ('+n+'). Muito bem!');
+}
+</script>
+<script>
+var acertos=0,tentativas=0;
+function updScore(a,t){acertos+=a;tentativas+=t;document.getElementById('acertos').textContent=acertos;document.getElementById('tentativas').textContent=tentativas;var p=tentativas>0?Math.round(acertos/tentativas*100):0;document.getElementById('pct').textContent=p+'%';document.getElementById('prog').style.width=p+'%';}
+function fb(id,ok,msg){var el=document.getElementById(id);el.style.display='block';el.className='feedback '+(ok?'ok':'err');el.textContent=msg;}
+function mcq(id, correto, total){var ok=(id===correto);updScore(ok?1:0,total||1);document.querySelectorAll('.opcao-'+correto.split('_')[0]).forEach(function(el){if(el.dataset.id===correto)el.classList.add('correto');else el.classList.add('errado');el.style.pointerEvents='none';});fb('fb_'+correto.split('_')[0],ok,ok?'Correto!':'Não é bem isso. A resposta correta está destacada em verde.');}
+</script>
+</body>
+</html>
